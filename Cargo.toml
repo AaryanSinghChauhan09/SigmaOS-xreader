@@ -8,3 +8,11 @@ description = "SigmaOS xreader component inspired by Linux Mint / Omarchy / Arch
 [lib]
 name = "sigmaos_xreader"
 path = "src/lib.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+[[bin]]
+name = "sigmaos-xreader"
+path = "src/main.rs"
