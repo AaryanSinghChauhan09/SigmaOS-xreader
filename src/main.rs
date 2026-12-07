@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -69,7 +71,11 @@ fn main() {
                 let mut r = load();
                 r.add(h).map_err(|e| e.to_string())?;
                 save(&r)?;
-                println!(".{} -> {}", args[1].trim_start_matches('.').to_lowercase(), args[2]);
+                println!(
+                    ".{} -> {}",
+                    args[1].trim_start_matches('.').to_lowercase(),
+                    args[2]
+                );
             }
             "unassoc" => {
                 if args.len() != 2 {

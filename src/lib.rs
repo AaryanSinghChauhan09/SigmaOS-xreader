@@ -105,7 +105,8 @@ impl ReaderRegistry {
             .extension()
             .and_then(|e| e.to_str())
             .ok_or_else(|| ReaderError::NoHandler(path.display().to_string()))?;
-        self.get(ext).map_err(|_| ReaderError::NoHandler(path.display().to_string()))
+        self.get(ext)
+            .map_err(|_| ReaderError::NoHandler(path.display().to_string()))
     }
 
     pub fn exts(&self) -> Vec<&str> {
@@ -128,7 +129,8 @@ mod tests {
     #[test]
     fn test_add_and_get_handler_aaa() {
         let mut r = ReaderRegistry::new();
-        r.add(Handler::new("pdf", "zathura {file}").unwrap()).unwrap();
+        r.add(Handler::new("pdf", "zathura {file}").unwrap())
+            .unwrap();
         assert_eq!(r.get("pdf").unwrap().command, "zathura {file}");
         assert_eq!(r.get(".PDF").unwrap().reader_name, "pdf");
     }
@@ -136,7 +138,8 @@ mod tests {
     #[test]
     fn test_for_file_resolves_ext_aaa() {
         let mut r = ReaderRegistry::new();
-        r.add(Handler::new("epub", "foliate {file}").unwrap()).unwrap();
+        r.add(Handler::new("epub", "foliate {file}").unwrap())
+            .unwrap();
         let h = r.for_file(Path::new("/books/novel.epub")).unwrap();
         assert_eq!(h.render("/books/novel.epub"), "foliate /books/novel.epub");
     }
@@ -159,7 +162,8 @@ mod tests {
     #[test]
     fn test_json_roundtrip_aaa() {
         let mut r = ReaderRegistry::new();
-        r.add(Handler::new("djvu", "djview4 {file}").unwrap()).unwrap();
+        r.add(Handler::new("djvu", "djview4 {file}").unwrap())
+            .unwrap();
         let back = ReaderRegistry::from_json(&r.to_json().unwrap()).unwrap();
         assert_eq!(back.exts(), vec!["djvu"]);
     }
