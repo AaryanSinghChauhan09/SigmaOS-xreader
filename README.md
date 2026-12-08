@@ -21,3 +21,7 @@ Part of the SigmaOS multi-repository component ecosystem.
 
 - `add/remove/list/get/resolve/path`
 - State persists under `$XDG_STATE_HOME/sigmaos/`.
+
+## See Also
+
+- [SigmaOS-system](https://github.com/AaryanSinghChauhan09/SigmaOS-system) — Base system orchestration, process supervision, and resource management
