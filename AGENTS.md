@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-SigmaOS-xreader
+# AGENTS.md — SigmaOS-xreader
 
 Machine-readable rules for AI agents working in this repository.
 
