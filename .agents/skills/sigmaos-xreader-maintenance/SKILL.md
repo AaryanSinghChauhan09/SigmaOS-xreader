@@ -1,6 +1,6 @@
 ---
 name: sigmaos-xreader-maintenance
-description: Maintain SigmaOS-xreader (system): Document / eBook & comic reader
+description: "Maintain SigmaOS-xreader (system): Document / eBook & comic reader"
 ---
 
 # SigmaOS-xreader Maintenance & Parity Skill
