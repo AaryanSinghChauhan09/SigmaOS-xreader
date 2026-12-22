@@ -4,7 +4,7 @@ Document / eBook & comic reader
 
 ## Component contract
 
-- **Provides:** document-reader, pdf-viewer, page-navigation-engine
+- **Provides:** `document-reader`, `pdf-viewer`, `page-navigation-engine`
 - **Depends on:** SigmaOS-system
 - **Maturity:** Implemented
 - **Language:** rust
