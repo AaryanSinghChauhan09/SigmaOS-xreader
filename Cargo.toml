@@ -3,7 +3,7 @@ name = "sigmaos_xreader"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS xreader component inspired by Linux Mint / SigmaOS / Arch Linux."
+description = "Document / eBook & comic reader"
 
 [lib]
 name = "sigmaos_xreader"
